@@ -13,9 +13,9 @@ func Loader(L *lua.LState) int {
 }
 
 var exports = map[string]lua.LGFunction{
-	"new":    newUUID,
-	"v4":     v4,
-	"parse":  parse,
+	"new":      newUUID,
+	"v4":       v4,
+	"parse":    parse,
 	"is_valid": isValid,
 }
 
@@ -39,14 +39,14 @@ func v4(L *lua.LState) int {
 // Usage: uuid.parse(str) -> string, error
 func parse(L *lua.LState) int {
 	str := L.CheckString(1)
-	
+
 	id, err := uuid.Parse(str)
 	if err != nil {
 		L.Push(lua.LNil)
 		L.Push(lua.LString(err.Error()))
 		return 2
 	}
-	
+
 	L.Push(lua.LString(id.String()))
 	return 1
 }
@@ -55,7 +55,7 @@ func parse(L *lua.LState) int {
 // Usage: uuid.is_valid(str) -> boolean
 func isValid(L *lua.LState) int {
 	str := L.CheckString(1)
-	
+
 	_, err := uuid.Parse(str)
 	L.Push(lua.LBool(err == nil))
 	return 1
